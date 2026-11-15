@@ -1,3 +1,12 @@
+"""
+语言相关的工具函数。
+
+依赖安装：
+pip install babel       # 语言名称、脚本、地区的本地化显示
+pip install iso639      # iso639-1/2/3 语言编码互转
+pip install colorlog    # 彩色日志输出
+"""
+
 from dataclasses import dataclass, field
 from pathlib import Path
 import sys
@@ -91,7 +100,7 @@ def dump_support_lang_map():
 
 # 结果是 dump_support_lang_map 复制过来的。这样看到这个文件，就知道支持哪些文本了
 # support_lang_map[112] = [(nllb_code, lang_code_3, lang_code_1, lang_name, zh_name)]
-support_lang_list:list[(str,str,str,str,str)] = [
+support_lang_list:list[tuple[str,str,str,str,str]] = [
     ( 'af', 'afr', 'afr_Latn', 'Afrikaans',                             '南非荷兰语 (南非)'),
     ( 'ak', 'aka', 'aka_Latn', 'Akan',                                  '阿肯语 (加纳)'),
     ( 'am', 'amh', 'amh_Ethi', 'Amharic',                               '阿姆哈拉语 (埃塞俄比亚)'),

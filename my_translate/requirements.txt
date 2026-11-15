@@ -1,0 +1,21 @@
+# 安装：pip install -r requirements.txt
+
+# 语言检测 / 翻译
+lingua-language-detector
+ctranslate2
+sentencepiece
+
+# 语言编码与显示
+babel
+iso639
+
+# Web 服务
+flask
+waitress
+
+# 托盘程序 tray_launch_my_translate.pyw
+pystray
+pillow
+
+# 日志
+colorlog

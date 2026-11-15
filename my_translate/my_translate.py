@@ -52,7 +52,7 @@ translator = ctranslate2.Translator(ct_model_path, device=device)
 # 增大束搜索宽度可能提高分数
 beam_size = 4
 
-def translate_line(text: str, tgt_lang: str = 'zho_Hans', src_lang = 'auto', score_limit = -1) -> str:
+def translate_line(text: str, tgt_lang: str = 'zho_Hans', src_lang: str = 'auto', score_limit: float = -1.0) -> str:
     """ 
         翻译文本，返回翻译后的文本。如果翻译不成功，返回原文。
         score_limit is log P(translate | origin), 值小于0，越接近0，置信度越高。默认值解决 log(0.37)

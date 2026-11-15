@@ -6,6 +6,18 @@
 - copy_subtitle_to_potplayer.bat 是为了 potplayer 服务的
   - 给potplayer 增加一个实时翻译的插件
 
+## 依赖安装
+依赖统一写在 requirements.txt 里，一条命令安装：
+```
+pip install -r requirements.txt
+```
+包含的库：
+- lingua-language-detector、ctranslate2、sentencepiece    语言检测与翻译
+- babel、iso639                                          语言编码与名称显示
+- flask、waitress                                        Web 服务
+- pystray、pillow                                        托盘程序
+- colorlog                                               彩色日志
+
 ## 模型文件
 模型文件单独下载放到指定目录中。
 - ct-models                         ct2 模型，转换而成

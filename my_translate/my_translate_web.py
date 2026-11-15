@@ -1,3 +1,12 @@
+"""
+翻译服务的 Web 接口（Flask + waitress）。
+
+依赖安装（也可直接 pip install -r requirements.txt）：
+pip install flask       # Web 框架
+pip install waitress    # 生产环境 WSGI 服务器
+pip install colorlog    # 彩色日志输出
+"""
+
 import argparse
 import atexit
 from dataclasses import dataclass
