@@ -7,6 +7,7 @@ import sys
 import os
 import time
 import webbrowser
+from typing import Optional
 import colorlog
 from pystray import Icon, Menu, MenuItem
 from PIL import Image
@@ -63,7 +64,7 @@ with open(log_file, 'w', encoding='utf-8') as f:
 # 假设您的服务器脚本是 server.py，并且在当前目录下
 SERVER_SCRIPT = "my_translate_web.py"
 # 存储服务器进程的引用
-server_process = None
+server_process: Optional[subprocess.Popen] = None
 
 
 # 用于控制主线程退出的事件
@@ -77,7 +78,7 @@ def IsServerIsRunning():
 
 def cleanup_server():
     global server_process
-    if IsServerIsRunning():
+    if IsServerIsRunning() and server_process is not None:
         logger.info("尝试关闭服务器...")
         try:
             # 这儿折腾了一天，下面注释的写法对于 pyw 启动的程序没有用。另外 subprocess.Popen 时使用 CREATE_NO_WINDOW 会收不到消息。
