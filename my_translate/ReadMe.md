@@ -18,6 +18,9 @@ pip install -r requirements.txt
 - pystray、pillow                                        托盘程序
 - colorlog                                               彩色日志
 
+另外，使用 GPU 翻译需要安装 CUDA（ctranslate2 在 cuda 模式下需要 CUDA 12 的 cublas64_12.dll）。
+**安装 CUDA 后需要重启电脑，tray_launch 脚本才能正常工作。** 否则会报 `Library cublas64_12.dll is not found or cannot be loaded`（托盘进程使用的是登录时的 PATH，重启 explorer 也没用，必须重启电脑）。
+
 ## 模型文件
 模型文件单独下载放到指定目录中。
 - ct-models                         ct2 模型，转换而成
