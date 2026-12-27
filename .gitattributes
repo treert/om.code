@@ -2,12 +2,14 @@
 # This file contains rules that control how Git handles binary and text files, including line endings
 #
 
-# Make sure Windows batch files preserve CR/LF line endings, otherwise they may not be able to execute.  Windows
-# batch files require a CR/LF for labels to work properly, otherwise they may fail when labels straddle 512-byte
-# block boundaries.  This is important when files are downloaded through a zip archive that was authored on a
-# Linux machine (the default behavior on GitHub)
-
-*.bat eol=crlf
+# Windows 批处理文件必须使用 CR/LF 换行符，否则 cmd.exe 在 goto/call 查找标签时会失败
+# （实测现象：call :label 随机报“系统找不到指定的批处理标签 - xxx”，且与文件大小/512 字节
+# 边界无关；同样的脚本存成 LF 后第三个 call 就会失败，存回 CRLF 即恢复正常）。
+# 这里的 eol=crlf 保证 git checkout/clone 时写出 CRLF；
+# 注意：它无法阻止编辑器把工作区文件另存为 LF（git 归一化后 status 也看不出来），
+# 编辑 .bat 时请确保换行是 CRLF（或配 .editorconfig: [*.bat] end_of_line = crlf）。
+*.bat text eol=crlf
+*.cmd text eol=crlf
 *.sh eol=lf
 
 ###############################################################################
